@@ -53,7 +53,19 @@ All six models on the same held-out test set (1,353 records from 225 chemicals n
 | Gaussian Naive Bayes | 0.673 | 0.892 | 0.281 | 0.427 | 0.833 |
 | Majority-class baseline | 0.565 | 0.000 | 0.000 | 0.000 | 0.500 |
 
-Four of five models clear the 0.80 ROC-AUC target. Random Forest ranks best overall; the tuned Decision Tree catches the most carcinogenic records, which matters more for a screening task. Untuned Logistic Regression lands within 0.002 ROC-AUC of the grid-searched tree, so the gain from model complexity here is real but modest.
+All five models clear the 0.80 ROC-AUC target and beat the 0.565 majority-class accuracy.
+
+### Answers to the Research Questions
+
+**Main question: how accurately can the models classify bioassay records?** Accurately. The best model (Random Forest) reaches 0.937 ROC-AUC and 84.1% accuracy on chemicals it never saw in training, compared with 56.5% for always guessing "non-carcinogenic."
+
+**1. Which model performs best?** Random Forest has the highest ROC-AUC (0.937), accuracy (0.841) and F1 (0.801). The tuned Decision Tree has the highest recall (0.779).
+
+**2. Does model complexity pay off?** Only a little. Plain Logistic Regression (0.905) is within 0.002 ROC-AUC of the tuned Decision Tree (0.907) and 0.032 behind Random Forest. KNN is close behind at 0.896.
+
+**3. What tradeoff does each model make?** Random Forest is the most balanced: it raises the fewest false alarms of the strong models (59) but misses 156 carcinogenic records. The Decision Tree misses the fewest (130) at the cost of more false alarms (126). Naive Bayes is the most cautious: it has the highest precision (0.892) but misses 423 of 588 carcinogenic records (recall 0.281), so it is a poor screening tool.
+
+**4. Which parameters matter most?** In Random Forest, the top features are exposure duration (`xpotime`, 0.136), log maximum dose (0.115), experiment duration (`xprtime`, 0.096), the "all tumor-bearing animals" tissue (0.086) and oral route (0.067). Dose and time matter more than species, strain or sex. These are impurity importances, so they show what the model relies on, not what causes cancer.
 
 `notebooks/ModelComparison.ipynb` refits all five models in one place using each author's published settings and produces `results/model_comparison.csv` plus the comparison figures. It does not retune anything and does not modify the individual model notebooks.
 
