@@ -55,6 +55,18 @@ All six models on the same held-out test set (1,353 records from 225 chemicals n
 
 All five models clear the 0.80 ROC-AUC target and beat the 0.565 majority-class accuracy.
 
+### ROC Curves
+![ROC curves for all models](results/comparison_roc_curves.png)
+
+### Metrics by Model
+![Accuracy, precision, recall, F1 and ROC-AUC for each model](results/comparison_metrics_bars.png)
+
+### Confusion Matrices
+![Test-set confusion matrices for all six models](results/comparison_confusion_matrices.png)
+
+### Random Forest Feature Importance
+![Top Random Forest feature importances](results/comparison_feature_importance.png)
+
 ### Answers to the Research Questions
 
 **Main question: how accurately can the models classify bioassay records?** Accurately. The best model (Random Forest) reaches 0.937 ROC-AUC and 84.1% accuracy on chemicals it never saw in training, compared with 56.5% for always guessing "non-carcinogenic."
